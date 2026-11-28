@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Pawukon – Analisa Wuku Kelahiran</title>
+<meta name="description" content="Cari wuku kelahiran dari siklus Pawukon Jawa 210 hari beserta analisa watak, kekuatan, karier, relasi, dan neptu.">
+<style>
+:root{--bg:#faf6ee;--card:#fff;--tx:#2b2418;--mu:#7a6c55;--ac:#8a5a1c;--bd:#e6dcc7;--soft:#f4ead6}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1812;--card:#272117;--tx:#f1e8d6;--mu:#b5a688;--ac:#e0a85a;--bd:#3d3425;--soft:#32291b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.6rem;margin:0 0 4px}
+p.sub{color:var(--mu);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:.9rem;color:var(--mu);margin-bottom:6px}
+input[type=date]{width:100%;padding:10px;font-size:1rem;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+button,.btn{display:block;text-align:center;text-decoration:none;margin-top:12px;width:100%;padding:12px;font-size:1rem;border:0;border-radius:10px;background:var(--ac);color:#fff;cursor:pointer;font-family:inherit}
+button.alt{background:var(--soft);color:var(--ac);border:1px solid var(--bd)}
+.big{font-size:1.7rem;color:var(--ac);margin:0}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--bd)}
+.row:last-child{border:0}
+.row span:first-child{color:var(--mu);flex:0 0 38%}
+.row b{text-align:right;font-weight:600}
+h2{font-size:1.1rem;margin:0 0 8px;color:var(--ac)}
+h3{font-size:.95rem;margin:14px 0 2px}
+p{margin:0 0 8px}
+small,.mu{color:var(--mu)}
+.bar{height:12px;border-radius:8px;background:var(--soft);overflow:hidden;border:1px solid var(--bd);margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--ac)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.mini{background:var(--soft);border-radius:10px;padding:12px}
+details{border-top:1px dashed var(--bd);padding:10px 0}
+details:first-of-type{border:0}
+summary{cursor:pointer;font-weight:600}
+.banner{display:block;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(90deg,#8a5a1c,#c98a2e);border-radius:12px;padding:18px 12px;margin:16px 0;font-size:1rem}
+footer{text-align:center;color:var(--mu);font-size:.9rem;margin-top:20px}
+footer a{color:var(--ac)}
+.bn{display:block;max-width:100%;height:auto;border-radius:10px;margin:12px auto 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Kalkulator Pawukon</h1>
+<p class="sub">Temukan wuku kelahiran dari siklus 210 hari penanggalan Jawa, lengkap dengan analisa karakter, karier, relasi, dan perjalanan hidup.</p>
+
+<div class="card">
+<label for="tgl">Tanggal lahir</label>
+<input type="date" id="tgl" value="2000-01-01">
+<button id="hitung">Hitung Wuku</button>
+</div>
+
+<div id="hasil" hidden>
+<div class="card">
+<p class="big" id="wuku"></p>
+<p class="mu" id="hari" style="margin:0"></p>
+</div>
+
+<div class="card">
+<h2>Karakter Dasar Wuku</h2>
+<p id="watak"></p>
+<h3>Kekuatan</h3><p id="kuat"></p>
+<h3>Tantangan</h3><p id="tantang"></p>
+<h3>Arah karier yang cocok</h3><p id="karier"></p>
+<h3>Dalam hubungan</h3><p id="relasi"></p>
+<h3>Saran pengembangan diri</h3><p id="saran"></p>
+</div>
+
+<div class="card">
+<h2>Pengaruh Hari dan Pasaran</h2>
+<p class="mu">Wuku memberi dasar karakter, hari dan pasaran memberi warna tambahan.</p>
+<div class="grid">
+<div class="mini"><b id="hn"></b><p id="hw" style="margin:6px 0 0"></p></div>
+<div class="mini"><b id="pn"></b><p id="pw" style="margin:6px 0 0"></p></div>
+</div>
+<h3>Perpaduan</h3><p id="padu"></p>
+</div>
+
+<div class="card">
+<h2>Neptu dan Ritme Rezeki</h2>
+<div class="row"><span>Neptu</span><b id="neptu"></b></div>
+<p id="neptut" style="margin-top:10px"></p>
+</div>
+
+<div class="card">
+<h2>Posisi dalam Siklus 210 Hari</h2>
+<div class="bar"><i id="prog"></i></div>
+<small id="progt"></small>
+<h3 id="fase"></h3><p id="faset"></p>
+<div class="row"><span>Urutan wuku</span><b id="urut"></b></div>
+<div class="row"><span>Hari ke- dalam siklus</span><b id="idx"></b></div>
+</div>
+
+<div class="card">
+<h2>Wuku Hari Ini</h2>
+<p id="kini"></p>
+</div>
+
+<div class="card">
+<h2>Hari Pawukon Anda Kembali</h2>
+<p class="mu">Setiap 210 hari, hari Pawukon kelahiran Anda berulang. Momen baik untuk refleksi dan menetapkan niat baru.</p>
+<div id="ulang"></div>
+</div>
+
+<button id="share">Bagikan Hasil</button>
+<button class="alt" id="salin">Salin Teks Hasil</button>
+</div>
+
+<div class="card">
+<h2>Pertanyaan Umum</h2>
+<details><summary>Apa itu Pawukon?</summary><p>Pawukon adalah penanggalan Jawa berbasis siklus 210 hari yang dibagi menjadi 30 wuku, masing-masing 7 hari. Setiap wuku punya nama dan tafsir karakter dalam tradisi primbon.</p></details>
+<details><summary>Apa bedanya dengan weton?</summary><p>Weton adalah perpaduan hari (7) dan pasaran (5) yang berulang tiap 35 hari. Pawukon menambah lapisan wuku sehingga satu siklus penuh menjadi 210 hari.</p></details>
+<details><summary>Apakah tanggal lahir saya disimpan?</summary><p>Tidak. Semua hitungan berjalan di browser Anda. Tidak ada data yang dikirim ke server atau disimpan.</p></details>
+<details><summary>Seberapa akurat hasilnya?</summary><p>Perhitungan hari, pasaran, dan wuku dilakukan secara matematis. Tafsir wataknya bersumber dari tradisi dan bersifat reflektif, bukan ramalan pasti.</p></details>
+<details><summary>Kebijakan penggunaan</summary><p>Halaman ini disediakan untuk hiburan, budaya, dan refleksi diri. Hasilnya bukan nasihat medis, hukum, keuangan, atau pengganti keputusan penting. Gunakan sebagai bahan renungan yang membangun.</p></details>
+</div>
+
+<footer>
+<p>Dibuat oleh Gayuh &amp; Fino, F11 Academy</p>
+<a href="https://f11academyofficial.github.io/Analisa/" target="_blank" rel="noopener"><img class="bn" src="banner-analisa.gif" width="728" height="90" alt="F11 Academy: Bedah Namamu, Petakan Potensimu. Coba Sekarang"></a>
+</footer>
+</main>
+
+<script>
+/* [nama, watak, kekuatan, tantangan, karier, relasi, saran] */
+const W=[
+["Sinta","Hangat, tulus, dan berorientasi keluarga. Kamu sering menjadi tempat berlindung bagi orang-orang terdekat.","kesetiaan, empati, rasa tanggung jawab","menanggung beban orang lain terlalu banyak","pendidikan, pengasuhan, layanan sosial, kesehatan","penyayang dan loyal; cocok dengan pasangan yang menghargai ketulusanmu","belajar berkata tidak tanpa rasa bersalah"],
+["Landep","Tajam pikirannya dan cepat menangkap inti persoalan. Kamu berani mengambil keputusan saat orang lain ragu.","logika, fokus, keberanian memutuskan","kata-kata yang terlalu lugas bisa melukai","hukum, teknik, riset, strategi","jujur dan apa adanya; butuh kelembutan agar hubungan tetap hangat","haluskan bahasa sebelum menyampaikan kritik"],
+["Wukir","Teguh seperti gunung. Kamu membangun sesuatu pelan-pelan namun kokoh.","konsistensi, ketahanan, kesabaran","lambat menerima perubahan","properti, pertanian, konstruksi, manajemen jangka panjang","pasangan dan sahabat yang bisa diandalkan","buka diri pada cara baru yang lebih efisien"],
+["Kurantil","Ramah, supel, dan mudah menjalin kedekatan. Kehadiranmu mencairkan suasana.","jaringan pertemanan, diplomasi, humor","sulit menolak dan mudah terseret pergaulan","penjualan, humas, hospitality, komunitas","punya banyak teman dan disukai lingkungan","pilih lingkar dekat yang membuatmu bertumbuh"],
+["Tolu","Sabar dan setia pada proses. Kamu mampu bertahan dalam perjalanan yang panjang.","daya tahan, ketekunan, kestabilan emosi","memendam perasaan sampai menumpuk","kerajinan, akuntansi, administrasi, pendidikan","setia dan jarang mengeluh","ungkapkan kebutuhanmu sebelum merasa lelah"],
+["Gumbreg","Kuat batinnya dan pekerja keras. Kamu berpegang teguh pada prinsip.","etos kerja, keteguhan, ketangguhan mental","keras kepala saat berbeda pendapat","wirausaha, operasional, teknik lapangan","pelindung keluarga yang bisa dipercaya","jadikan istirahat bagian dari produktivitas"],
+["Warigalit","Luwes dan kreatif. Kamu pandai menyesuaikan diri dengan situasi baru.","adaptasi, imajinasi, rasa estetika","mudah bosan dan berpindah arah","desain, media, kuliner, seni","menyenangkan; hubungan butuh komitmen yang jelas","selesaikan satu proyek sebelum pindah ke yang lain"],
+["Warigagung","Berjiwa besar dan dermawan. Orang mudah percaya kepadamu.","kemurahan hati, wibawa, kepercayaan orang","royal tanpa perhitungan","organisasi, sosial, perdagangan","pasangan dan sahabat yang dihormati","sisihkan tabungan dulu sebelum berbagi"],
+["Julungwangi","Cerah dan menarik. Kamu membawa suasana positif dan rezeki cenderung mengalir lewat relasi.","karisma, optimisme, kemampuan menarik peluang","terlalu santai saat peluang datang","pemasaran, hiburan, jasa, kreator konten","hangat dan mudah dicintai","bangun sistem agar rezeki yang datang bisa bertahan"],
+["Sungsang","Mandiri dan punya cara pandang yang tidak biasa. Kamu tangguh saat keadaan berbalik.","inovasi, keberanian tampil beda, tahan perubahan","sulit sejalan dengan arus umum","inovator, konsultan, startup, peneliti","butuh ruang pribadi dan pasangan yang pengertian","jelaskan alasan di balik cara uniknya agar dipahami"],
+["Dungulan","Punya jiwa kepemimpinan dan semangat menang. Lingkungan cenderung menghormatimu.","kepemimpinan, ketegasan, daya juang","ego dan sulit mengalah","manajer, pengusaha, pembicara, pemimpin proyek","pelindung yang bertanggung jawab","menang bersama membuat kemenangan lebih awet"],
+["Kuningan","Bersih hati dan religius. Kamu menjaga keseimbangan lahir dan batin.","integritas, ketenangan, kedalaman spiritual","terlalu perfeksionis menilai diri sendiri","pembimbing, penulis, konselor, kegiatan sosial keagamaan","tulus dan menenangkan","terima kekurangan diri dan orang lain"],
+["Langkir","Teliti dan hati-hati. Kamu membaca keadaan sebelum bertindak.","analisis, antisipasi risiko, ketelitian","terlalu lama menimbang","keuangan, perencanaan, kontrol kualitas","protektif dan penuh perhatian","tetapkan batas waktu untuk setiap keputusan"],
+["Mandasiya","Cerdas dan pandai berbicara. Kamu mudah menarik perhatian dan menjelaskan gagasan.","komunikasi, persuasi, kecepatan berpikir","lebih banyak bicara daripada mendengar","penyiar, penulis, pengajar, penjualan","menyenangkan diajak berdiskusi","beri ruang untuk mendengar sebelum menanggapi"],
+["Julungpujud","Ulet dan pandai memanfaatkan peluang. Kamu bergerak cepat saat kesempatan terbuka.","ketangkasan, ketahanan, naluri peluang","terlalu fokus pada hasil","bisnis, perdagangan, logistik","setia pada orang yang dipercaya","syukuri proses, tidak hanya hasil akhir"],
+["Pahang","Jujur dan lurus. Kamu memegang janji dan mengutamakan kebenaran.","integritas, keadilan, kejujuran","kaku terhadap cara yang berbeda","hukum, audit, pendidikan, administrasi publik","dipercaya dan konsisten","lunakkan standar yang terlalu tinggi pada diri sendiri"],
+["Kuruwelut","Lincah dan penuh ide. Kamu cepat menemukan jalan keluar.","kreativitas, solusi cepat, fleksibilitas","pikiran melompat dan sulit fokus","teknologi, desain, pemecahan masalah","ceria dan menghibur","catat banyak ide, lalu pilih satu untuk digarap"],
+["Marakeh","Pemberani dan tegas. Kamu melindungi orang yang kamu sayangi.","keberanian, ketegasan, jiwa pelindung","impulsif saat emosi","keamanan, olahraga, operasional lapangan, wirausaha","pelindung yang setia","tarik napas dulu sebelum bereaksi"],
+["Tambir","Hemat dan pandai merawat. Kamu berpikir jangka panjang.","perencanaan, kehati-hatian finansial, kemampuan merawat","terlalu khawatir akan kekurangan","keuangan, pengelolaan aset, kerajinan","stabil dan bisa diandalkan","nikmati hasil jerih payahmu sesekali"],
+["Medangkungan","Cerdas mengatur dan menyusun strategi. Kamu cocok menata sesuatu yang rumit.","manajemen, strategi, ketertiban","cenderung ingin mengontrol semuanya","manajer, administrator, pengusaha","bertanggung jawab","belajar mendelegasikan dan mempercayai orang lain"],
+["Maktal","Rendah hati dan suka menolong. Kamu dikenal dermawan dan tulus.","kepedulian, kedermawanan, ketulusan","mengabaikan kebutuhan sendiri","sosial, kesehatan, pendidikan, relawan","penyayang dan pengertian","isi cangkirmu sendiri sebelum menuangkan untuk orang lain"],
+["Wuye","Ceria dan sosial. Kamu punya daya tarik alami yang membuat orang nyaman.","pesona, energi positif, kemampuan bergaul","bergantung pada pengakuan orang lain","hiburan, pemandu acara, pemasaran, pelayanan","mudah akrab dan hangat","bangun rasa percaya diri dari dalam"],
+["Manail","Kuat menghadapi ujian dan tumbuh matang lewat pengalaman.","ketahanan mental, kemampuan belajar dari pengalaman","terlalu mudah merasa hidup itu berat","konselor, pelatih, profesi yang menuntut ketahanan","bijak dan dewasa","rayakan kemenangan kecil sepanjang jalan"],
+["Prangbakat","Bersemangat dan berani. Kamu mengejar tujuan dengan pantang menyerah.","energi, inisiatif, daya juang","cepat marah dan cepat lelah","penjualan, olahraga, wirausaha, pemimpin proyek","berapi-api dan penuh semangat","atur tenaga: hidup lebih mirip maraton daripada sprint"],
+["Bala","Setia kawan dan tangguh. Kamu kuat dalam kerja sama.","loyalitas, daya tahan, kerja tim","memikul terlalu banyak sendirian","tim operasional, pelayanan publik, konstruksi","sahabat sejati","berani meminta bantuan"],
+["Wugu","Hati-hati dan penuh pertimbangan. Kamu tidak gegabah dalam melangkah.","ketelitian, kewaspadaan, kematangan berpikir","ragu dan kurang percaya diri","riset, administrasi, keuangan, penulisan","tertutup di awal namun dalam dan setia","percayai intuisi yang sudah teruji pengalaman"],
+["Wayang","Peka, ekspresif, dan berbakat seni. Kamu pandai menangkap perasaan dan menceritakannya.","empati, kreativitas, kemampuan bercerita","terlalu memikirkan penilaian orang","seni, penulisan, konten, pendidikan, konseling","mendalam dan romantis","berkaryalah tanpa menunggu tepuk tangan"],
+["Kulawu","Tenang, sederhana, dan pengamat yang baik. Kamu tidak banyak bicara tapi tepat sasaran.","observasi, ketenangan, kebijaksanaan praktis","menyimpan pikiran sendiri","peneliti, perawat, analis, pengrajin","pendengar yang baik","bagikan pandanganmu, orang lain butuh mendengarnya"],
+["Dukut","Telaten dan cermat. Kamu merawat hal kecil sampai tumbuh besar.","kesabaran, detail, kemampuan merawat","terlalu terpaku pada detail","pertanian, perawatan, pendidikan anak, kerajinan","penuh perhatian","sesekali mundur dan lihat gambar besarnya"],
+["Watugunung","Penutup siklus: berwawasan luas dan matang. Kamu membawa pengalaman dan pandangan menyeluruh.","kebijaksanaan, pengalaman, wawasan luas","merasa harus tahu segalanya","pendidik, mentor, penasihat, penulis","menjadi panutan","jadilah pembelajar seumur hidup, bukan hanya pengajar"]
+];
+const HARI=[
+["Minggu (Radite)",5,"Pembawa terang. Percaya diri, suka memimpin, dan ingin dihargai.","kepercayaan diri dan kepemimpinan","ego"],
+["Senin (Soma)",4,"Lembut, perasa, dan penyayang. Mudah memahami suasana hati orang lain.","kepekaan dan kelembutan","mudah terbawa suasana"],
+["Selasa (Anggara)",3,"Berani, tegas, dan energik. Suka bergerak dan menantang diri.","keberanian dan energi","emosi yang cepat panas"],
+["Rabu (Buda)",7,"Cerdas, komunikatif, dan mudah belajar.","kecerdasan dan komunikasi","konsistensi"],
+["Kamis (Respati)",8,"Bijak, religius, dan dipercaya. Punya sisi pembimbing.","kebijaksanaan dan kepercayaan","idealisme yang terlalu tinggi"],
+["Jumat (Sukra)",6,"Menawan, artistik, dan diplomatis. Menyukai keindahan dan keharmonisan.","pesona dan seni","keraguan saat memilih"],
+["Sabtu (Saniscara)",9,"Tekun, kuat, dan sabar. Mampu memikul tanggung jawab besar.","ketekunan dan daya tahan","memikul semuanya sendirian"]
+];
+const PAS=[
+["Legi",5,"Murah hati, ramah, dan bersih hati."],
+["Pahing",9,"Gigih, ambisius, dan mandiri."],
+["Pon",7,"Tenang, pemikir, dan cenderung tertutup."],
+["Wage",4,"Teguh, setia, dan tahan banting."],
+["Kliwon",8,"Intuitif, berwibawa, dan berjiwa spiritual."]
+];
+const NEPTU=[
+[7,9,"Ritme hidup yang tenang dan hemat. Rezeki tumbuh lewat ketekunan dan hidup sederhana. Kekuatanmu ada pada kestabilan."],
+[10,12,"Seimbang dan serbaguna. Rezeki biasanya datang dari kombinasi kerja keras dan hubungan baik dengan orang lain."],
+[13,15,"Energi kuat dengan banyak peluang. Kamu cenderung dilihat dan dipercaya. Kelola ambisi agar tidak kelelahan."],
+[16,18,"Daya dorong sangat besar dan jiwa pemikul tanggung jawab. Rezeki besar menuntut kedewasaan mengelolanya. Cari penyeimbang dan jangan lupa beristirahat."]
+];
+const FASE=[
+["Fase Pembentukan","Awal siklus: waktu menanam niat, membangun dasar, dan belajar mengenal diri."],
+["Fase Pertumbuhan","Energi berkembang: cocok memperluas relasi, belajar keterampilan baru, dan mencoba hal baru."],
+["Fase Gerak dan Ujian","Siklus bergerak cepat dan banyak ujian: tempat karakter ditempa lewat tantangan."],
+["Fase Panen dan Pematangan","Hasil usaha mulai terlihat: saatnya merapikan, menyimpan, dan membagikan."],
+["Fase Penutup dan Kebijaksanaan","Akhir siklus: waktu merenung, menyelesaikan urusan, dan memetik pelajaran."]
+];
+const DAY=86400000,mod=(a,n)=>((a%n)+n)%n;
+const ANCHOR=Math.floor(Date.UTC(2000,0,1)/DAY);
+const GAL=Math.floor(Date.UTC(2024,1,28)/DAY);
+function info(days){const idx=mod(73+days-GAL,210);return{idx,w:Math.floor(idx/7),h:new Date(days*DAY).getUTCDay(),p:mod(days-ANCHOR,5)}}
+const fmt=ms=>new Date(ms).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const $=id=>document.getElementById(id);
+let teks="";
+function hitung(){
+  const v=$('tgl').value;if(!v)return;
+  const [y,m,d]=v.split('-').map(Number);
+  const days=Math.floor(Date.UTC(y,m-1,d)/DAY);
+  const r=info(days),w=W[r.w],h=HARI[r.h],p=PAS[r.p];
+  const nep=h[1]+p[1];
+  const nt=NEPTU.find(n=>nep>=n[0]&&nep<=n[1]);
+  const fi=Math.floor(r.w/6),f=FASE[fi];
+  const pct=((r.idx+1)/210*100);
+  $('wuku').textContent="Wuku "+w[0];
+  $('hari').textContent=h[0].split(' ')[0]+" "+p[0]+" · wuku ke-"+(r.w+1)+" dari 30";
+  $('watak').textContent=w[1];
+  $('kuat').textContent=w[2].charAt(0).toUpperCase()+w[2].slice(1)+".";
+  $('tantang').textContent="Perhatikan kecenderungan "+w[3]+".";
+  $('karier').textContent="Bidang yang selaras: "+w[4]+".";
+  $('relasi').textContent="Kamu "+w[5]+".";
+  $('saran').textContent="Latih dirimu untuk "+w[6]+".";
+  $('hn').textContent="Hari "+h[0].split(' ')[0];
+  $('hw').textContent=h[2];
+  $('pn').textContent="Pasaran "+p[0];
+  $('pw').textContent=p[2];
+  $('padu').textContent="Dasar wuku memberimu "+w[2]+". Hari "+h[0].split(' ')[0]+" menambah "+h[3]+", dan pasaran "+p[0]+" mewarnainya dengan sifat "+p[2].toLowerCase().replace(/\.$/,"")+". Satu hal yang perlu diwaspadai dari hari lahirmu: "+h[4]+".";
+  $('neptu').textContent=nep+" ("+h[1]+" + "+p[1]+")";
+  $('neptut').textContent=nt[2];
+  $('prog').style.width=pct+"%";
+  $('progt').textContent="Hari ke-"+(r.idx+1)+" dari 210 ("+pct.toFixed(0)+"% perjalanan siklus)";
+  $('fase').textContent=f[0];
+  $('faset').textContent=f[1];
+  $('urut').textContent=(r.w+1)+" / 30";
+  $('idx').textContent=(r.idx+1)+" / 210";
+  const t=new Date(),today=Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/DAY),k=info(today);
+  const sama=k.w===r.w;
+  $('kini').textContent="Hari ini berada di Wuku "+W[k.w][0]+" ("+HARI[k.h][0].split(' ')[0]+" "+PAS[k.p][0]+"). "+(sama?"Hari ini sewuku denganmu: saat yang baik untuk menyelaraskan diri dengan karakter wukumu.":"Tema wuku ini: "+W[k.w][2]+".");
+  let u="";let n=days+210;while(n<today)n+=210;
+  for(let i=0;i<3;i++)u+='<div class="row"><span>'+(i+1)+'</span><b>'+fmt((n+210*i)*DAY)+'</b></div>';
+  $('ulang').innerHTML=u;
+  teks="Wuku kelahiranku: "+w[0]+" ("+h[0].split(' ')[0]+" "+p[0]+", neptu "+nep+"). "+w[1]+" Cek wukumu di: "+location.href;
+  $('hasil').hidden=false;
+}
+$('hitung').addEventListener('click',hitung);
+$('tgl').addEventListener('change',hitung);
+$('share').addEventListener('click',()=>{
+  if(navigator.share){navigator.share({title:"Kalkulator Pawukon",text:teks,url:location.href}).catch(()=>{});}
+  else{$('salin').click();}
+});
+$('salin').addEventListener('click',()=>{
+  const done=()=>{$('salin').textContent="Tersalin";setTimeout(()=>$('salin').textContent="Salin Teks Hasil",1800)};
+  if(navigator.clipboard){navigator.clipboard.writeText(teks).then(done).catch(()=>{})}else{done()}
+});
+hitung();
+</script>
+</body>
+</html>
