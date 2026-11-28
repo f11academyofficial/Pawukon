@@ -36,6 +36,9 @@ details{border-top:1px dashed var(--bd);padding:10px 0}
 details:first-of-type{border:0}
 summary{cursor:pointer;font-weight:600}
 .banner{display:block;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(90deg,#8a5a1c,#c98a2e);border-radius:12px;padding:18px 12px;margin:16px 0;font-size:1rem}
+.soc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sb{display:block;text-align:center;text-decoration:none;color:#fff;padding:10px 4px;border-radius:10px;font-size:.95rem}
+.wa{background:#1fa855}.fb{background:#1877f2}.x{background:#111}.th{background:#333}.tg{background:#229ed9}.em{background:#8a5a1c}
 footer{text-align:center;color:var(--mu);font-size:.9rem;margin-top:20px}
 footer a{color:var(--ac)}
 .bn{display:block;max-width:100%;height:auto;border-radius:10px;margin:12px auto 0}
@@ -48,7 +51,7 @@ footer a{color:var(--ac)}
 
 <div class="card">
 <label for="tgl">Tanggal lahir</label>
-<input type="date" id="tgl" value="2000-01-01">
+<input type="date" id="tgl">
 <button id="hitung">Hitung Wuku</button>
 </div>
 
@@ -104,17 +107,47 @@ footer a{color:var(--ac)}
 <div id="ulang"></div>
 </div>
 
-<button id="share">Bagikan Hasil</button>
+<div class="card">
+<h2>Bagikan Hasil</h2>
+<div class="soc">
+<a class="sb wa" id="s-wa" target="_blank" rel="noopener">WhatsApp</a>
+<a class="sb fb" id="s-fb" target="_blank" rel="noopener">Facebook</a>
+<a class="sb x" id="s-x" target="_blank" rel="noopener">X</a>
+<a class="sb th" id="s-th" target="_blank" rel="noopener">Threads</a>
+<a class="sb tg" id="s-tg" target="_blank" rel="noopener">Telegram</a>
+<a class="sb em" id="s-em" target="_blank" rel="noopener">Email</a>
+</div>
+<button id="share">Bagikan lewat Aplikasi Lain</button>
 <button class="alt" id="salin">Salin Teks Hasil</button>
+</div>
 </div>
 
 <div class="card">
 <h2>Pertanyaan Umum</h2>
 <details><summary>Apa itu Pawukon?</summary><p>Pawukon adalah penanggalan Jawa berbasis siklus 210 hari yang dibagi menjadi 30 wuku, masing-masing 7 hari. Setiap wuku punya nama dan tafsir karakter dalam tradisi primbon.</p></details>
 <details><summary>Apa bedanya dengan weton?</summary><p>Weton adalah perpaduan hari (7) dan pasaran (5) yang berulang tiap 35 hari. Pawukon menambah lapisan wuku sehingga satu siklus penuh menjadi 210 hari.</p></details>
-<details><summary>Apakah tanggal lahir saya disimpan?</summary><p>Tidak. Semua hitungan berjalan di browser Anda. Tidak ada data yang dikirim ke server atau disimpan.</p></details>
 <details><summary>Seberapa akurat hasilnya?</summary><p>Perhitungan hari, pasaran, dan wuku dilakukan secara matematis. Tafsir wataknya bersumber dari tradisi dan bersifat reflektif, bukan ramalan pasti.</p></details>
-<details><summary>Kebijakan penggunaan</summary><p>Halaman ini disediakan untuk hiburan, budaya, dan refleksi diri. Hasilnya bukan nasihat medis, hukum, keuangan, atau pengganti keputusan penting. Gunakan sebagai bahan renungan yang membangun.</p></details>
+<details><summary>Apakah hasilnya sama dengan hasil di tempat lain?</summary><p>Penamaan wuku sama di seluruh tradisi Jawa, tetapi uraian wataknya bisa berbeda antarsumber primbon. Halaman ini memakai rangkuman umum dengan nada positif.</p></details>
+</div>
+
+<div class="card">
+<h2>FAQ Privasi</h2>
+<details><summary>Apakah tanggal lahir saya disimpan?</summary><p>Tidak. Seluruh hitungan berjalan di browser Anda. Tanggal lahir tidak dikirim ke server dan tidak disimpan di mana pun.</p></details>
+<details><summary>Apakah halaman ini memakai cookie atau pelacak?</summary><p>Halaman ini tidak memasang cookie, pelacak, maupun alat analitik pihak ketiga.</p></details>
+<details><summary>Apa yang terjadi saat saya membagikan hasil?</summary><p>Yang dibagikan hanya teks ringkas berisi wuku, hari, pasaran, dan neptu, plus tautan halaman. Tanggal lahir lengkap tidak ikut dibagikan. Anda bisa menyuntingnya sebelum mengirim.</p></details>
+<details><summary>Apakah saya perlu mendaftar?</summary><p>Tidak. Tidak ada akun, login, atau data pribadi yang diminta.</p></details>
+<details><summary>Bagaimana dengan tanggal lahir orang lain?</summary><p>Gunakan hanya untuk diri sendiri atau dengan izin orang yang bersangkutan, misalnya anggota keluarga.</p></details>
+</div>
+
+<div class="card">
+<h2>Kebijakan Penggunaan</h2>
+<p>Dengan memakai halaman ini, Anda memahami hal berikut:</p>
+<p><b>1. Tujuan.</b> Halaman disediakan untuk hiburan, pengenalan budaya Jawa, dan refleksi diri.</p>
+<p><b>2. Bukan nasihat profesional.</b> Hasilnya bukan nasihat medis, hukum, keuangan, atau psikologis, dan bukan dasar tunggal untuk keputusan penting seperti menikah, berinvestasi, atau berobat.</p>
+<p><b>3. Bersifat tafsir.</b> Uraian watak, karier, dan rezeki adalah tafsir tradisi yang bisa berbeda antarsumber, bukan kepastian.</p>
+<p><b>4. Penggunaan wajar.</b> Silakan dibagikan dan dipakai pribadi. Dilarang menyalin untuk dijual ulang atau dipakai menyesatkan orang lain.</p>
+<p><b>5. Tanpa jaminan.</b> Halaman disediakan apa adanya. Pengelola tidak bertanggung jawab atas keputusan yang diambil berdasarkan hasilnya.</p>
+<p><small>Kebijakan dapat diperbarui sewaktu-waktu.</small></p>
 </div>
 
 <footer>
@@ -230,6 +263,13 @@ function hitung(){
   for(let i=0;i<3;i++)u+='<div class="row"><span>'+(i+1)+'</span><b>'+fmt((n+210*i)*DAY)+'</b></div>';
   $('ulang').innerHTML=u;
   teks="Wuku kelahiranku: "+w[0]+" ("+h[0].split(' ')[0]+" "+p[0]+", neptu "+nep+"). "+w[1]+" Cek wukumu di: "+location.href;
+  const u2=encodeURIComponent(location.href),t2=encodeURIComponent(teks);
+  $('s-wa').href="https://wa.me/?text="+t2;
+  $('s-fb').href="https://www.facebook.com/sharer/sharer.php?u="+u2;
+  $('s-x').href="https://twitter.com/intent/tweet?text="+t2;
+  $('s-th').href="https://www.threads.net/intent/post?text="+t2;
+  $('s-tg').href="https://t.me/share/url?url="+u2+"&text="+t2;
+  $('s-em').href="mailto:?subject="+encodeURIComponent("Wuku kelahiranku: "+w[0])+"&body="+t2;
   $('hasil').hidden=false;
 }
 $('hitung').addEventListener('click',hitung);
@@ -242,7 +282,6 @@ $('salin').addEventListener('click',()=>{
   const done=()=>{$('salin').textContent="Tersalin";setTimeout(()=>$('salin').textContent="Salin Teks Hasil",1800)};
   if(navigator.clipboard){navigator.clipboard.writeText(teks).then(done).catch(()=>{})}else{done()}
 });
-hitung();
 </script>
 </body>
 </html>
